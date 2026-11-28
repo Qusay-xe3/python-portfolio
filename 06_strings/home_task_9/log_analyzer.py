@@ -57,3 +57,16 @@ def search(keyword):
             print(f"{number}: {line}")
             matches = matches + 1
     print(f"Matches: {matches}")
+
+def ip_report(ip):
+    """....."""
+    total = 0
+    ALERT = 3
+    for line in LOG.splitline():
+        if get_field(line, "ip") == ip and get_status(line) == "FAILE":
+            total += 1
+            lines = line.split()
+            print (f"{lines[0]}   {get_field(line, "user")}")
+        print (f"Failed logins from {total}: {ip}")
+        if total >= ALERT:
+            print ("ALERT: possible password guessing.")
