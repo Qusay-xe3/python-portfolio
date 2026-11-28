@@ -84,3 +84,33 @@ def show_masked():
     for line in LOG.splitlines():
         user = get_field(line, "user")
         print(line.replace(f"user={user}", f"user={mask(user)}"))
+
+
+def show_menu():
+    """display the menu"""
+    print ("AUTH LOG ANALYZER")
+    print ("1. Summary")
+    print ("2. Search")
+    print ("3. IP report")
+    print ("4. Masked log")
+    print ("q. Quit")
+
+
+show_menu()
+while True:
+    choice = input("Choice: ").strip().lower()
+    if choice == "1":
+        show_summary()
+    elif choice == "2":
+        keyword = input("Keyword: ")
+        search(keyword)
+    elif choice == "3":
+        ip = input("IP: ")
+        ip_report(ip)
+    elif choice == "4":
+        show_masked()
+    elif choice == "q":
+        print("Bye.")
+        break
+    else:
+        print("Unknown choice.")
