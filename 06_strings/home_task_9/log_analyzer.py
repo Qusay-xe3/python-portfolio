@@ -1,0 +1,59 @@
+#log_analyzer.py
+
+ALERT_LIMIT = 3
+LOG = """09:01 OK user=sara ip=192.0.2.5
+09:02 FAILED user=admin ip=192.0.2.7
+09:02 FAILED user=admin ip=192.0.2.7
+09:03 FAILED user=root ip=192.0.2.7
+09:04 OK user=omar ip=198.51.100.4
+09:06 FAILED user=Sara ip=203.0.113.9
+09:07 FAILED user=test ip=192.0.2.7
+09:09 OK user=admin ip=192.0.2.5
+09:12 FAILED user=guest ip=203.0.113.9
+09:15 OK user=lina ip=198.51.100.8"""
+
+
+def get_field(line, name):
+    """Return the value after name=, or ""."""
+    key = name + "="
+    start = line.find(key)
+    if start == -1:
+        return ""
+    start = start + len(key)
+    end = line.find(" ", start)
+    if end == -1:
+        return line[start:]
+    return line[start:end]
+
+
+def get_status(line):
+    """Return the second word of the line: OK or FAILED."""
+    words = line.split()
+    return words[1]
+
+
+def count_status(status):
+    """How many lines of LOG have this status."""
+    count = 0
+    for line in LOG.splitlines():
+        if get_status(line) == status:
+            count = count + 1
+    return count
+
+
+def show_summary():
+    """Prints Lines:, Failed:, and OK:"""
+    print(f"Lines: {len(LOG.splitlines())}")
+    print(f"Failed: {count_status('FAILED')}")
+    print(f"OK: {count_status('OK')}")
+
+
+def search(keyword):
+    number = 0
+    matches = 0
+    for line in LOG.splitlines():
+        number = number + 1
+        if keyword.lower() in line.lower():
+            print(f"{number}: {line}")
+            matches = matches + 1
+    print(f"Matches: {matches}")
