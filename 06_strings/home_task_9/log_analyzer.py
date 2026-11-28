@@ -59,7 +59,7 @@ def search(keyword):
     print(f"Matches: {matches}")
 
 def ip_report(ip):
-    """....."""
+    """display the time and name of ip report"""
     total = 0
     ALERT = 3
     for line in LOG.splitline():
@@ -70,3 +70,17 @@ def ip_report(ip):
         print (f"Failed logins from {total}: {ip}")
         if total >= ALERT:
             print ("ALERT: possible password guessing.")
+
+
+def mask(word):
+    """Return the word and hide some letters"""
+    if len(word) <= 2:
+        return "*" * len(word)
+    return word[0] + "*" * (len(word) - 2) + word[-1]
+
+
+def show_masked():
+    """display all log and hide name by mask"""
+    for line in LOG.splitlines():
+        user = get_field(line, "user")
+        print(line.replace(f"user={user}", f"user={mask(user)}"))
