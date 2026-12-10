@@ -19,7 +19,7 @@ def most_frequent(counts):
             best_count = counts[ip]
     return (best_ip, best_count)
 
-
+# Main
 text = input("IP addresses: ")
 ips = text.split()
 
